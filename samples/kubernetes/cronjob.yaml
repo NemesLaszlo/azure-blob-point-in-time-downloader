@@ -1,0 +1,74 @@
+# A nightly download of a container into a volume. Change the lines marked with <--.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: blobdl-data
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 10Gi # <-- larger than the container
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: blobdl
+spec:
+  schedule: "15 2 * * *"
+  concurrencyPolicy: Forbid # two runs must not write into the same folder
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2 # finished files are not downloaded again
+      template:
+        metadata:
+          labels:
+            app: blobdl
+            # azure.workload.identity/use: "true" # <-- for a workload identity, together with serviceAccountName below
+        spec:
+          restartPolicy: Never
+          # serviceAccountName: blobdl # <--
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1654
+            runAsGroup: 1654
+            fsGroup: 1654
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: blobdl
+              image: ghcr.io/nemeslaszlo/blobdl:1.0.0
+              args:
+                - --storage-account-name=mystorage # <--
+                - --container=backups # <--
+                - --destination=/data/files
+                - --report=/data/last-run.json
+                - --quiet
+              env:
+                # Remove this for a workload identity. Create the secret with:
+                #   kubectl create secret generic blobdl --from-literal=sas-token='...'
+                - name: AZURE_STORAGE_SAS_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: blobdl
+                      key: sas-token
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 128Mi
+                limits:
+                  memory: 1Gi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: [ALL]
+              volumeMounts:
+                - name: data
+                  mountPath: /data
+          volumes:
+            - name: data
+              persistentVolumeClaim:
+                claimName: blobdl-data

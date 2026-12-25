@@ -1,0 +1,26 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      azure:
+        patterns: ["Azure.*"]
+      tests:
+        patterns: ["NUnit*", "Microsoft.NET.Test.Sdk", "coverlet.*"]
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      # .NET stays on the long-term support version of global.json.
+      - dependency-name: "dotnet/*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
