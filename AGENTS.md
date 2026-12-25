@@ -36,8 +36,9 @@ plainly what was not verified, above all what only the emulator, and not Azure i
 ## Models
 
 Agents that plan, investigate or review correctness run on **fable**; agents that build, and the design side of
-reviews, run on **opus**. A review's serious findings are refuted by the model that did not find them. When fable is
-not available, name opus for the run and record that the second opinion was lost.
+reviews, run on **opus**. A light review and a re-review are one agent on fable, with every lens. A review's serious
+findings are refuted by the model that did not find them. When fable is not available, name opus for the run and record
+that the second opinion was lost.
 
 ## Working together
 
@@ -102,5 +103,5 @@ Set `<Version>` in `Blobdl/Blobdl.csproj`, move the Unreleased lines in `CHANGEL
 version in `samples/kubernetes/cronjob.yaml`, commit, then push the tag `v<version>`. `release.yml` runs the checks of
 `ci.yml`, builds the programs and the image, and creates the GitHub release. A tag is the owner's to push.
 
-Once, after the first release: GitHub makes a new image private. Set it to public under Packages, `blobdl`, Package settings, then
-try `docker pull ghcr.io/nemeslaszlo/blobdl` after `docker logout ghcr.io`.
+The image is public. After a release, `docker logout ghcr.io` and `docker pull ghcr.io/nemeslaszlo/blobdl` show whether
+everybody can still get it.

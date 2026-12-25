@@ -5,7 +5,8 @@ Every tier of `review-plan` applies every lens below, and every lens under "Proj
 to the plan. It hunts for **gaps** more than for errors: what the rules, the code and the task require that the plan
 never mentions.
 
-Each lens belongs to a group: **correctness** runs on fable, **design** on opus (`review-plan`, step 2). A lens that
+Each lens belongs to a group: **correctness** runs on fable, **design** on opus; in the light tier
+and in a re-review, one agent on fable applies every lens (`review-plan`, steps 2 and 5). A lens that
 does not apply (its "Applies when" names nothing the plan does) returns no findings at once.
 
 ## A finding

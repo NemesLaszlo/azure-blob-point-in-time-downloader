@@ -11,7 +11,7 @@ review questions. This file holds only what Claude Code needs on top of them.
   last one, `finish-work` before saying anything is done. Say in one line which step you are on.
 - Query Context7 or Microsoft Learn (`.mcp.json`) before coding against a library, SDK, CLI tool or GitHub action.
 - Models: agents that plan, investigate or review correctness run on **fable**; agents that build, and the design side
-  of reviews, run on **opus**. Never downgrade an agent without asking.
+  of reviews, run on **opus**. A light review and a re-review are one agent on fable. Never downgrade an agent without asking.
 - Builders do the building: a task or a fix goes to its builder agent, unless it is a one-line change.
 - Ask questions as a choice of options with a recommendation first, one decision at a time.
 - Apply `/unslop` to every commit message, report, plan, doc edit and comment.

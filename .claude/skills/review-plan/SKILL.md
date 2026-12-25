@@ -25,8 +25,8 @@ plan is approved.
 1. **The ground truth** the reviewers read: `AGENTS.md`, `REVIEW.md`, the plan in full with its `DECISIONS.md`, and
    the code it changes: every file the plan names, and for a contract change every use of it in the tests, the sample and the docs.
 2. **Review at the tier:**
-   - **Light** (a short-form plan for a small fix): one fresh agent on **opus** applies every lens; each confirmed
-     blocker or major goes to one refuter on **fable**.
+   - **Light** (a short-form plan for a small fix): one fresh agent on **fable** applies every lens; each confirmed
+     blocker or major goes to one refuter on **opus**.
    - **Standard** (about ten minutes): start two fresh agents in parallel, in one message, each with the plan's
      path, the ground-truth list above, `lenses.md` and `REVIEW.md`. Agent A runs on **fable** and applies the
      correctness lenses (and the correctness project lenses); agent B runs on **opus** and applies the design lenses
@@ -41,7 +41,8 @@ plan is approved.
      `args: { kind: "plan", label: "<folder>", plan: "<plan path>", projectLenses: [<the "### name (group)" headings
      under Project lenses in REVIEW.md that apply to plans>] }`, adding `model: "<model>"` only when one was named.
      Every lens runs as its own agent, a reconcile pass merges duplicates, each blocker, major and sensitive finding
-     meets a refuter on the other model, and three voters judge the rest. Recommend deep for a plan that changes a
+     meets a refuter on the other model, and three voters judge the rest. The result carries the `verdict` and the
+     `openChecks` behind it; it is the best the plan can get, and step 6 still decides. Recommend deep for a plan that changes a
      public API or a sensitive area, or when the standard pass says so; the owner decides.
 3. **Write the findings** to `<folder>/review/plan-review.md`, a round at a time: the tier, the models, the date,
    then a table of `P1`, `P2`, ... with severity, plan section, what it is judged against, the problem, the proposed
@@ -54,8 +55,8 @@ plan is approved.
    - Ask the owner about every edit that changes the design or the scope, needs their intent, or touches a sensitive
      area: as a choice with your proposal first. Record each answer in `DECISIONS.md`.
    - Ask `[owner call]` findings one at a time, with both sides. A no closes the finding as accepted.
-5. **Re-review:** the next round is one fresh agent on **opus** (fable when an edit touches a sensitive area). It
-   reviews only the edited sections and what they touch, with the open findings, and flips `fixed` to `verified`
+5. **Re-review:** the next round is one fresh agent on **fable**, and each new blocker or major goes to one
+   refuter on **opus**. It reviews only the edited sections and what they touch, with the open findings, and flips `fixed` to `verified`
    after reading the edited text. Number the new round's findings on from the last.
    Repeat 4 and 5 until a pass turns up nothing new; every round gets its agent pass.
 6. **Set the verdict** in `plan-review.md` and the plan:

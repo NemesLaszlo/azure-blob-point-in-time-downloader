@@ -2,7 +2,7 @@
 name: finish-work
 description: Use before saying a change is done, and when asked to finish ("finish", "wrap up", "we're done", "is it ready", "commit this", "push it"). Checks the docs moved with the change, runs every repo's checks, makes sure review-code is clean for exactly this working tree, gathers the evidence, and reports per repo with proposed commit messages. Commits and pushes only when the owner asks, as the owner, without attribution.
 argument-hint: "[plan folder] [commit | push]"
-allowed-tools: Bash(bash .claude/scripts/repos.sh*), Bash(bash .claude/skills/review-code/scripts/scope.sh*), Bash(git status*), Bash(git diff*), Bash(git log*)
+allowed-tools: Bash(bash .claude/scripts/repos.sh*), Bash(bash .claude/skills/review-code/scripts/scope.sh*)
 ---
 
 # Finish a change
@@ -29,8 +29,10 @@ asks (`AGENTS.md`, How a change lands).
    change calls for (the live tests for anything that reaches the storage service). Fix every failure through the builder
    agent that owns the file; never weaken a test, a check or an analyzer to pass. Record the numbers.
 4. **Review:** `review-code` must be `clean` for exactly this working tree. If the last clean round's pack exists,
-   run `scope.sh next` on it: an empty delta means the review still holds; anything else is another round. If there
-   was no review yet, run it now.
+   run `scope.sh next` on it: an empty delta means the review still holds; anything else is another round. A
+   `commits` pack has no next round: run `scope.sh new <a new pack> since <repo> <the commit in the old pack's end
+   file>`. "The scope is empty" means the review still holds; anything else is unreviewed. A `paths` audit reviews
+   no change: the change needs a review of its own. If there was no review yet, run it now.
 5. **Evidence** (`AGENTS.md`, Evidence): every behaviour claim in the report points at a test, a capture, a request
    and response pair or a measured number, saved under `<plan folder>/evidence/` (or `.local/evidence/<slug>/`). Tick
    the plan's verification checklist only with its evidence. Say plainly what was not verified and why.

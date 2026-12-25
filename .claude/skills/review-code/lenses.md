@@ -6,7 +6,8 @@ hunts for **gaps** as much as for bugs: what the change was supposed to do and d
 change leaves out, what moved in the code but not in the docs or the tests.
 
 Each lens belongs to a group. The **correctness** group runs on fable, the **design** group on opus, so two models
-look at every change from two angles (`review-code`, step 3). A project lens names its group in its heading.
+look at a change from two angles. In the light tier and in a re-review, one agent on fable applies every lens
+(`review-code`, steps 3 and 6). A project lens names its group in its heading.
 
 A lens that does not apply (its "Applies when" names nothing in the scope) returns no findings at once.
 

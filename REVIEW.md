@@ -29,7 +29,7 @@ A finding here is never fixed without the owner's yes, and a blocker here is nev
 
 ## Project lenses
 
-`(correctness)` runs on fable, `(design)` on opus.
+`(correctness)` runs on fable, `(design)` on opus. In a light review and a re-review, fable applies both.
 
 ### right-content (correctness)
 
