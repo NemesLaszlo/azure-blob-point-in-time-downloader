@@ -42,10 +42,10 @@ the machine, or set one of the variables for the whole machine.
 into a volume, runs without rights and with a read-only file system, and signs in with a workload identity or a secret.
 
 ```bash
-kubectl create secret generic blobdl --from-literal=sas-token='...'   # not for a workload identity
+kubectl create secret generic blob-download-sas --from-literal=sas-token='...'   # not for a workload identity
 kubectl apply -f samples/kubernetes/cronjob.yaml
-kubectl create job --from=cronjob/blobdl blobdl-now   # one run right away
-kubectl logs job/blobdl-now
+kubectl create job --from=cronjob/blob-download blob-download-now   # one run right away
+kubectl logs job/blob-download-now
 ```
 
 A workload identity needs a service account that is

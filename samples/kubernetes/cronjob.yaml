@@ -2,7 +2,7 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: blobdl-data
+  name: blob-download-files
 spec:
   accessModes: [ReadWriteOnce]
   resources:
@@ -12,7 +12,7 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: blobdl
+  name: blob-download
 spec:
   schedule: "15 2 * * *"
   concurrencyPolicy: Forbid # two runs must not write into the same folder
@@ -24,11 +24,11 @@ spec:
       template:
         metadata:
           labels:
-            app: blobdl
+            app: blob-download
             # azure.workload.identity/use: "true" # <-- for a workload identity, together with serviceAccountName below
         spec:
           restartPolicy: Never
-          # serviceAccountName: blobdl # <--
+          # serviceAccountName: blob-download # <--
           automountServiceAccountToken: false
           securityContext:
             runAsNonRoot: true
@@ -48,11 +48,11 @@ spec:
                 - --quiet
               env:
                 # Remove this for a workload identity. Create the secret with:
-                #   kubectl create secret generic blobdl --from-literal=sas-token='...'
+                #   kubectl create secret generic blob-download-sas --from-literal=sas-token='...'
                 - name: AZURE_STORAGE_SAS_TOKEN
                   valueFrom:
                     secretKeyRef:
-                      name: blobdl
+                      name: blob-download-sas
                       key: sas-token
               resources:
                 requests:
@@ -71,4 +71,4 @@ spec:
           volumes:
             - name: data
               persistentVolumeClaim:
-                claimName: blobdl-data
+                claimName: blob-download-files
