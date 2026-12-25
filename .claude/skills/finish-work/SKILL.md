@@ -29,12 +29,12 @@ asks (`AGENTS.md`, How a change lands).
    change calls for (the live tests for anything that reaches the storage service). Fix every failure through the builder
    agent that owns the file; never weaken a test, a check or an analyzer to pass. Record the numbers.
 4. **Review:** `review-code` must be `clean` for exactly this working tree. If the last clean round's pack exists,
-   run `scope.sh next` on it: an empty delta means the review still holds; anything else is another round. This also works after
-   the commit; after a pull or a rebase, start a new `since <repo> <upstream branch>` pack instead, which holds
-   this change, committed or not, and nobody else's. A
-   `commits` pack has no next round: run `scope.sh new <a new pack> since <repo> <the commit in the old pack's end
-   file>`. "The scope is empty" means the review still holds; anything else is unreviewed. A `paths` audit reviews
-   no change: the change needs a review of its own. If there was no review yet, run it now.
+   run `scope.sh next` on it: an empty delta means the review still holds; anything else is another round. This also
+   works after the commit. After a pull or a rebase, start a new `since <repo> <upstream branch>` pack instead, which
+   holds this change, committed or not, and nobody else's. A `commits` pack has no next round: run
+   `scope.sh new <a new pack> since <repo> <the commit in the old pack's end file>`. "The scope is empty" means the
+   review still holds; anything else is unreviewed. A `paths` audit reviews no change: the change needs a review of
+   its own. If there was no review yet, run it now.
 5. **Evidence** (`AGENTS.md`, Evidence): every behaviour claim in the report points at a test, a capture, a request
    and response pair or a measured number, saved under `<plan folder>/evidence/` (or `.local/evidence/<slug>/`). Tick
    the plan's verification checklist only with its evidence. Say plainly what was not verified and why.

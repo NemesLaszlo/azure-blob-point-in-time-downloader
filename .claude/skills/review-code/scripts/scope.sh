@@ -248,6 +248,11 @@ summary() {
 check_pack() {
   case "/$1/" in */../*|*/./*|*\\*) die "the pack path $1 has a . or .. part or a backslash" ;; esac
   case "$1" in .local/?*) ;; *) die "a pack belongs below .local/, not in $1" ;; esac
+  local at="${1%/}"
+  while [ "$at" != . ]; do
+    [ -L "$at" ] && die "$at is a link: a pack must be a real folder below .local/"
+    at=$(dirname "$at")
+  done
 }
 
 load_rules
@@ -258,7 +263,7 @@ case "$cmd" in
     pack="$1"; shift
     check_pack "$pack"
     [ -e "$pack/args" ] && die "$pack already holds a scope; use next, or pick another pack name"
-    for f in files.txt scope.diff snapshot heads end; do
+    for f in files.txt scope.diff delta.diff snapshot heads end round r1; do
       [ -e "$pack/$f" ] && die "$pack already has a $f that is not from a scope; pick another pack name"
     done
     mkdir -p "$pack" || die "cannot create $pack"
