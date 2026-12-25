@@ -21,7 +21,7 @@ docker run -d --name blobdl-azurite -p 127.0.0.1:10000:10000 mcr.microsoft.com/a
 BLOBDL_TEST_CONNECTION_STRING="UseDevelopmentStorage=true" dotnet test
 ```
 
-In PowerShell, set the variable first: `$env:BLOBDL_TEST_CONNECTION_STRING = 'UseDevelopmentStorage=true'`.
+Remove the emulator afterwards with `docker rm -f blobdl-azurite`. In PowerShell, set the variable first: `$env:BLOBDL_TEST_CONNECTION_STRING = 'UseDevelopmentStorage=true'`.
 
 If you have a storage account with blob versioning on, put its connection string into `BLOBDL_TEST_AZURE_CONNECTION_STRING`. Three
 more tests then run against Azure, each in a container of its own that it deletes. They cost less than a cent.

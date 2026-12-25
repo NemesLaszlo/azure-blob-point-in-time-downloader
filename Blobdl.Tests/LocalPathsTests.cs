@@ -32,7 +32,8 @@ public class LocalPathsTests
     [TestCase("name.")]
     public void Elsewhere_they_stay_as_they_are(string name)
     {
-        Assert.That(LocalPaths.FromBlobName(name, forWindows: false, out _), Is.EqualTo(name));
+        Assert.That(LocalPaths.FromBlobName(name, forWindows: false, out var problem), Is.EqualTo(name));
+        Assert.That(problem, Is.Null);
     }
 
     [TestCase("../x")]

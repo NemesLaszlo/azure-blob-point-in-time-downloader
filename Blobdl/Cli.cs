@@ -99,7 +99,10 @@ internal static partial class Cli
         return parsed.Errors.Count > 0 ? ExitCode.WrongCommandLine : exitCode;
     }
 
-    /// <summary>Windows users may write folders with backslashes. A folder is the same with and without a slash at its end.</summary>
+    /// <summary>
+    /// Windows users may write folders with backslashes, and the client library asks for <c>a/b</c> when the name is <c>a\b</c>.
+    /// A folder is the same with and without a slash at its end.
+    /// </summary>
     private static string NormalizePath(string? path, bool isFolder)
     {
         var name = (path ?? "").Replace('\\', '/');
@@ -113,7 +116,7 @@ internal static partial class Cli
         if (!TimeWithZone().IsMatch(text) ||
             !DateTimeOffset.TryParse(text, CultureInfo.InvariantCulture, DateTimeStyles.None, out var time))
         {
-            result.AddError($"'{text}' is not a time with a zone. Write it like 2026-12-01T06:00:00Z or 2026-12-01T07:00:00+01:00.");
+            result.AddError($"'{Text.Printable(text)}' is not a time with a zone. Write it like 2026-12-01T06:00:00Z or 2026-12-01T07:00:00+01:00.");
             return null;
         }
         if (time > DateTimeOffset.UtcNow)
@@ -128,10 +131,10 @@ internal static partial class Cli
     {
         var text = result.Tokens[0].Value;
         if (Uri.TryCreate(text, UriKind.Absolute, out var uri) && uri.Scheme is "https" or "http" &&
-            uri.Query.Length == 0 && uri.UserInfo.Length == 0)
+            uri.Query.Length == 0 && uri.Fragment.Length == 0 && uri.UserInfo.Length == 0)
             return uri;
         // Not repeated in the message: the text may hold a SAS token.
-        result.AddError("--endpoint takes a URL without a query, such as https://mystorage.blob.core.windows.net. Put a SAS token into AZURE_STORAGE_SAS_TOKEN.");
+        result.AddError("--endpoint takes a URL without a query or fragment, such as https://mystorage.blob.core.windows.net. Put a SAS token into AZURE_STORAGE_SAS_TOKEN.");
         return null;
     }
 

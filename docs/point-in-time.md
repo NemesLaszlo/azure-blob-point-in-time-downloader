@@ -44,7 +44,8 @@ Some things cannot be seen in the version list. Know them before you rely on a r
 - **Versions that were removed for good**, by a person or by a lifecycle rule. If the right version is gone and an older one is
   still there, the older one looks like the right one. If all older ones are gone, the blob looks as if it was written later,
   and it is left out. So do not ask for a time before the limit of your lifecycle rule.
-- **Blobs that were deleted while versioning was off.** They are missing without a trace. When no blob in the list has a
+- **Blobs that were deleted while versioning was off.** Without soft delete, they are missing without a trace. With it, `blobdl`
+  knows the time of the deletion and tells you to undelete them first. When no blob in the list has a
   version, `blobdl` prints a warning.
 
 ## Times

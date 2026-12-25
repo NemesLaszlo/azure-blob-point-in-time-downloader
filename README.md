@@ -29,13 +29,15 @@ local folder, and says so when something is missing.
 | Copy terabytes as fast as possible, upload, or copy between accounts | [AzCopy](https://learn.microsoft.com/azure/storage/common/storage-use-azcopy-v10) |
 | Roll a container back inside Azure | [Point-in-time restore](https://learn.microsoft.com/azure/storage/blobs/point-in-time-restore-overview) |
 
-`blobdl` only reads from Azure, and it never deletes a local file.
+`blobdl` only reads from Azure. Locally it replaces files whose blobs have changed, and never deletes a file because its blob is gone.
 
 ## Install
 
 Download the program for your system from the [latest release](https://github.com/NemesLaszlo/azure-blob-point-in-time-downloader/releases/latest)
-and unpack it to a folder in your `PATH`, such as `/usr/local/bin`. It is one file, and it needs no .NET on the machine. The programs are not signed with a paid certificate: on
-macOS, allow a file from the browser with `xattr -d com.apple.quarantine blobdl`.
+and unpack it to a folder in your `PATH`, such as `/usr/local/bin`. It is one file, and it needs no .NET on the machine.
+
+The programs are not signed with a paid certificate. Compare the checksum of the archive with `SHA256SUMS` in the release.
+After that, on macOS, allow a file from the browser with `xattr -d com.apple.quarantine blobdl`.
 
 Or use the image:
 
@@ -90,7 +92,7 @@ Run the same command again and only new or changed blobs are downloaded:
 | `-p`, `--path` | A blob, or a folder together with `-r`. Without it, the whole container |
 | `-r`, `--recursive` | The path is a folder |
 | `--as-of` | A time with its zone, such as `2026-12-22T18:00:00Z` or `2026-12-22T19:00:00+01:00` |
-| `--skip-deleted` | With `--as-of`: leave out blobs that have been deleted since |
+| `--skip-deleted` | With `--as-of`: leave out blobs that are deleted today. Azure does not tell when that happened |
 | `--include`, `--exclude` | Patterns, relative to the folder of `-p`. `*.csv` matches in every folder, `logs/*.csv` in one, `logs/**` everything below. Case matters. Can be repeated |
 | `--dry-run` | Show what would be downloaded |
 | `--report` | Write a JSON report about every file |
@@ -102,7 +104,7 @@ Run the same command again and only new or changed blobs are downloaded:
 
 | Exit code | Meaning |
 |---|---|
-| 0 | Every file is there and was checked |
+| 0 | Every file is there and was checked. With `--dry-run`: no problem was found |
 | 1 | Some files failed, or the report could not be written. The other files are complete |
 | 2 | The command line or the sign-in settings are wrong |
 | 3 | Nothing was downloaded: no access, no such container, or nothing matched |

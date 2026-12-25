@@ -60,6 +60,15 @@ public class CliTests
     }
 
     [Test]
+    public async Task An_endpoint_with_a_fragment_is_refused()
+    {
+        var run = await CommandLine.RunAsync([.. Minimal, "--endpoint", "https://example.com/#x"]);
+
+        Assert.That(run.ExitCode, Is.EqualTo(ExitCode.WrongCommandLine));
+        Assert.That(run.Error, Does.Contain("fragment"));
+    }
+
+    [Test]
     public async Task An_empty_report_path_is_refused()
     {
         var run = await CommandLine.RunAsync([.. Minimal, "--report", ""]);

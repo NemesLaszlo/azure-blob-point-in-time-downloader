@@ -82,7 +82,7 @@ internal sealed class DownloadPlan
                 file.Fail(problem);
             plan.files.Add(file);
         }
-        plan.FailConflicts(comparer, settings.Report is null ? null : Path.GetRelativePath(settings.Destination, settings.Report).Replace('\\', '/'));
+        plan.FailConflicts(comparer, settings.Report is null ? null : Path.GetRelativePath(settings.Destination, settings.Report).Replace(Path.DirectorySeparatorChar, '/'));
         return plan;
     }
 
@@ -90,7 +90,7 @@ internal sealed class DownloadPlan
     private void FailConflicts(PathComparer comparer, string? report)
     {
         var folders = new HashSet<string>(comparer);
-        foreach (var path in files.Select(f => f.LocalPath).OfType<string>())
+        foreach (var path in files.Where(f => f.Status != FileStatus.Failed).Select(f => f.LocalPath!))
         {
             for (var slash = path.LastIndexOf('/'); slash > 0 && folders.Add(path[..slash]); slash = path.LastIndexOf('/', slash - 1))
             {

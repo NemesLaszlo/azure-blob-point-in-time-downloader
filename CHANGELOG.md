@@ -13,7 +13,7 @@ The first release with a version. The program was one file called `Azure.Blob.Do
 ### Added
 
 - `--as-of` downloads blobs as they were at a given time, from the versions that Azure keeps. `--skip-deleted` leaves out blobs
-  that have been deleted since.
+  that are deleted today.
 - Sign-in with Microsoft Entra ID, a SAS token or a connection string, and account keys from the environment.
 - Every file is checked. Files that are already there are not downloaded again.
 - `--include`, `--exclude`, `--dry-run`, `--parallel`, `--report`, `--quiet`, `--auth` and `--endpoint`.

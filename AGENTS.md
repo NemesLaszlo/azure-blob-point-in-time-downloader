@@ -90,7 +90,7 @@ anything in Azure needs the owner's yes, and it is deleted afterwards.
   does not tell is said in the output and in `docs/point-in-time.md`.
 - Every download sends the listed ETag as `If-Match`.
 - Nothing is written outside the destination, except the report. No local file is ever deleted, except the program's own
-  partial files and the report of an earlier run. Nothing is written to Azure.
+  partial files and what was at the path of `--report`. Nothing is written to Azure.
 - Secrets never reach the output, an error or the report.
 - Scripts depend on the options, the exit codes, the environment variables, the fields of the report and the local path of a
   blob. They are added to, never renamed or given another meaning. `-a -k -c -p -d -r` are from the first version and stay.

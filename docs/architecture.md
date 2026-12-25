@@ -23,7 +23,8 @@ One console program, `Blobdl`, on three packages: `Azure.Storage.Blobs`, `Azure.
   No other version takes its place.
 - **Plan first, then download.** The whole list is read before the first download. That costs memory, but conflicts between names
   are found before anything is written, and `--dry-run` shows exactly what a run would do.
-- **Every download is tied to the listed ETag.** Names can be rewritten on their way (`x/../a` arrives as `a`), and blobs change
+- **Every download is tied to an ETag.** It is the listed one; a blob that changed during the run is looked up again, but not with
+  `--as-of`. Names can be rewritten on their way (`x/../a` arrives as `a`), and blobs change
   while a run goes on. Azure refuses a download whose ETag does not fit, so another blob's content cannot get into a file.
 - **An own chain of credentials instead of `DefaultAzureCredential`.** With Azure.Identity 1.21 and Azure.Core 1.60, that class
   stopped at the missing managed identity of a developer's machine and never reached the Azure CLI (seen on 2026-12-25).

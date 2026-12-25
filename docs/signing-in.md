@@ -11,7 +11,7 @@
    | `AZURE_STORAGE_KEY` | An account key |
    | `AZURE_STORAGE_SAS_TOKEN` | A SAS token |
 
-3. Microsoft Entra ID. `--auth entra` uses it even when one of the variables is set.
+3. Microsoft Entra ID. `--auth entra` uses it even with `-k` or when one of the variables is set.
 
 `--auth anonymous` does not sign in at all, for containers that are open to the public.
 
@@ -45,7 +45,7 @@ A SAS token can be limited to a time and a container, which makes it the better 
 | A folder or a container | read and list |
 | Anything with `--as-of` | read and list |
 
-Put the token into the variable, not into `--endpoint`.
+Put the token into the variable, not into `--endpoint`. The account name is still needed, from `-a` or `AZURE_STORAGE_ACCOUNT`.
 
 ## Other clouds, custom domains, the emulator
 

@@ -3,7 +3,7 @@
 `blobdl` runs once and ends, so any scheduler can start it. Three habits make such a job reliable:
 
 - Look at the exit code. Everything but 0 means that somebody should look.
-- Use `--quiet`, so that the log has only errors and the summary.
+- Use `--quiet`, so that the log has only errors, warnings and the summary.
 - Write a `--report`, to know later which version of a file was downloaded and when. A run deletes the old report at its start,
   so a report that is there belongs to a run that got as far as downloading. Still look at `completed` and `totals.failed`.
 
@@ -17,7 +17,7 @@ deleted stay, and the report lists them under `localOnly`.
 15 2 * * * flock -n /tmp/blobdl.lock /usr/local/bin/blobdl -a mystorage -c backups -d /srv/backups --quiet --report /var/log/blobdl/$(date +\%F).json || echo "blobdl failed"
 ```
 
-cron has a short `PATH` of its own, so write the full path of the program, and a `%` needs a backslash. cron mails what a job
+Create the folder of the reports first, and let the user of the job write to it. cron has a short `PATH` of its own, so write the full path of the program, and a `%` needs a backslash. cron mails what a job
 prints. For the sign-in, use the managed identity of the machine, or set the variable in a file that
 only the user of the job can read.
 
@@ -42,10 +42,15 @@ the machine, or set one of the variables for the whole machine.
 into a volume, runs without rights and with a read-only file system, and signs in with a workload identity or a secret.
 
 ```bash
+kubectl create secret generic blobdl --from-literal=sas-token='...'   # not for a workload identity
 kubectl apply -f samples/kubernetes/cronjob.yaml
 kubectl create job --from=cronjob/blobdl blobdl-now   # one run right away
 kubectl logs job/blobdl-now
 ```
+
+A workload identity needs a service account that is
+[linked to the identity](https://learn.microsoft.com/azure/aks/workload-identity-deploy-cluster). `concurrencyPolicy` holds
+back only the scheduled jobs: do not start one by hand while another runs.
 
 ## Docker
 

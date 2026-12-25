@@ -21,8 +21,15 @@ public class TextTests
     }
 
     [Test]
+    public void A_pattern_does_not_match_a_name_with_a_newline_at_its_end()
+    {
+        Assert.That(Text.Glob("a.txt").IsMatch("a.txt\n"), Is.False);
+    }
+
+    [Test]
     public void Control_characters_do_not_reach_the_terminal()
     {
+        Assert.That(Text.Printable("a\u200Fb"), Is.EqualTo("a\uFFFDb"));
         Assert.That(Text.Printable("a\u001b[2J\r\nfailed  b\u202Etxt"), Is.EqualTo("a\uFFFD[2J\uFFFD\uFFFDfailed  b\uFFFDtxt"));
     }
 

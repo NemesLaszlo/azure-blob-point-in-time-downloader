@@ -53,6 +53,14 @@ public class DownloadPlanTests
     }
 
     [Test]
+    public async Task A_blob_that_failed_does_not_take_a_name_as_its_folder()
+    {
+        var plan = await PlanAsync(Everything, Blob("a"), Blob("a/b") with { IsArchived = true }, Blob("c"), Blob("c/d"));
+
+        Assert.That(plan.Files.Where(f => f.Status == FileStatus.Pending).Select(f => f.Name), Is.EqualTo(new[] { "a", "c/d" }));
+    }
+
+    [Test]
     public async Task A_blob_does_not_share_its_file_with_the_report()
     {
         var settings = Everything with { Destination = Path.GetFullPath("x"), Report = Path.GetFullPath("x/logs/report.json") };

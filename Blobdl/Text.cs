@@ -36,9 +36,9 @@ internal static partial class Text
             .Replace(@"\*", "[^/]*", StringComparison.Ordinal)
             .Replace(@"\?", "[^/]", StringComparison.Ordinal);
         var anywhere = pattern.Contains('/', StringComparison.Ordinal) ? "" : "(?:.*/)?";
-        return new Regex($"^{anywhere}{body}$", RegexOptions.NonBacktracking | RegexOptions.CultureInvariant | RegexOptions.Singleline);
+        return new Regex($@"\A{anywhere}{body}\z", RegexOptions.NonBacktracking | RegexOptions.CultureInvariant | RegexOptions.Singleline);
     }
 
-    [GeneratedRegex(@"[\p{Cc}\u2028\u2029\u202A-\u202E\u2066-\u2069]")]
+    [GeneratedRegex(@"[\p{Cc}\u061C\u200E\u200F\u2028\u2029\u202A-\u202E\u2066-\u2069]")]
     private static partial Regex ControlCharacters();
 }

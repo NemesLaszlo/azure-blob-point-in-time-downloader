@@ -22,7 +22,7 @@ changing its size or time goes unnoticed.
 
 MD5 finds damaged files. It is no protection against somebody who forges them on purpose.
 
-Each file gets the time of the last change of its blob.
+Each downloaded file gets the time of the last change of its blob.
 
 ## Names
 
@@ -32,23 +32,25 @@ Each file gets the time of the last change of its blob.
 |---|---|
 | Has `< > : " \| ? * \`, a control character, or a dot or space at the end of a part | On Windows, the character is written as `%` and its code: `10:30.txt` becomes `10%3A30.txt` |
 | Is a device name on Windows, such as `con` or `nul.txt` | The first letter is written that way: `%63on` |
-| Has an empty, `.` or `..` part | Fails. It could lead out of the destination folder |
+| Has an empty, `.` or `..` part, or a NUL character | Fails. It could lead out of the destination folder, or cannot be a name |
 | Looks like a short name of Windows, such as `LONGFI~1.TXT` | On Windows, `~` is written as `%7E` |
 | Is the same file as another here, because the folder ignores case (`A.txt`, `a.txt`) or the way an accent is stored | The first one is downloaded, the others fail |
 | Would be the file of the report | Fails. Give `--report` another path |
 | Is also the folder of other blobs (`a` and `a/b`) | `a` fails, `a/b` is downloaded. Download `a` alone with `-p a` |
 | Belongs to an empty blob that stands for a folder | Left out |
 
-The report has both the name and the path of each file. `blobdl` asks the destination folder itself whether it ignores case, so
+The report has both the name and the path of each file; without a possible path, there is only the name. `blobdl` asks the destination folder itself whether it ignores case, so
 this also works for a Windows or macOS folder in a Linux container. The Docker image and the program for macOS also
 compare accents. The programs for Linux and Windows cannot, and print a warning if the folder needs it.
+
+`--dry-run` writes nothing, so it cannot ask the folder and assumes what is usual on the system.
 
 If a folder inside the destination is a link to another place, the files below it fail: nothing is written through links.
 
 ## The report
 
 `--report run.json` writes one JSON object, also when files failed or the download was cancelled. A run that ends before it
-downloads (exit codes 2 and 3) writes no report, and with exit code 3 the report of an earlier run is gone too.
+downloads (exit codes 2 and 3, or cancelled while listing) writes no report, and with exit code 3 the report of an earlier run is gone too.
 
 ```json
 {
