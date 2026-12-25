@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Blobdl.Tests/Blobdl.Tests.csproj" />
+  <Project Path="Blobdl/Blobdl.csproj" />
+</Solution>

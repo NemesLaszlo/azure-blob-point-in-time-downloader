@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>blobdl</AssemblyName>
+    <Version>1.0.0</Version>
+    <Authors>László Nemes</Authors>
+    <Copyright>Copyright (c) 2024-2026 László Nemes</Copyright>
+    <Description>Downloads Azure Blob Storage containers as they are, or as they were at a given time.</Description>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <IsPackable>false</IsPackable>
+    <!-- Unicode data (ICU) is needed to compare names with accents (PathComparer). macOS always has it, a Linux machine may not. -->
+    <InvariantGlobalization Condition="'$(RuntimeIdentifier)' == '' And !$([MSBuild]::IsOSPlatform('OSX'))">true</InvariantGlobalization>
+    <InvariantGlobalization Condition="'$(RuntimeIdentifier)' != '' And !$(RuntimeIdentifier.StartsWith('osx'))">true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <PublishDocumentationFiles>false</PublishDocumentationFiles>
+  </PropertyGroup>
+
+  <!-- dotnet publish -r <rid>: one file that needs no .NET on the machine. Not trimmed: Azure.Identity loads types by reflection. -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Azure.Identity" />
+    <PackageReference Include="Azure.Storage.Blobs" />
+    <PackageReference Include="System.CommandLine" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Blobdl.Tests" />
+  </ItemGroup>
+
+</Project>
