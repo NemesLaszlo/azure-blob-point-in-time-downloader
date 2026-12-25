@@ -30,7 +30,7 @@ A new role can take some minutes to work. `blobdl` tries these in order:
 
 1. a service principal in `AZURE_TENANT_ID`, `AZURE_CLIENT_ID` and `AZURE_CLIENT_SECRET`
 2. a workload identity, as in Azure Kubernetes Service
-3. the Azure CLI, after `az login`
+3. the Azure CLI, after `az login`. The Docker image does not have it
 4. the managed identity of the machine. For a user-assigned one, set `AZURE_CLIENT_ID`
 
 Without any of them, it takes about half a minute until the error comes, because the search for a managed identity is slow.

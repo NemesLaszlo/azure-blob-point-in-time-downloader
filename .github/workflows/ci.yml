@@ -79,6 +79,13 @@ jobs:
         run: |
           docker build -t blobdl .
           docker run --rm --read-only --cap-drop ALL blobdl --version
+      # The image has no shell for the Azure CLI. That must not keep a managed identity from being tried. Without a network, the
+      # run ends with exit code 3 and says what it tried last.
+      - name: The image tries a managed identity
+        run: |
+          docker run --rm --network none blobdl -a mystorage -c nothing -d /tmp/x 2> signin.txt || test $? = 3
+          cat signin.txt
+          grep -q "ManagedIdentityCredential" signin.txt
       # Like on macOS, both spellings of an accented letter are one file in this folder. The image has the Unicode data to know
       # that. The program without a runtime identifier has not, and has to warn: that proves that the folder does its part.
       - name: The image can compare accents

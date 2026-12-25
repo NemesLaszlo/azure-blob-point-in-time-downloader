@@ -118,11 +118,15 @@ internal sealed partial record StorageAccess(BlobContainerClient Container, stri
     /// The first of these that is set up signs in. Not DefaultAzureCredential: with Azure.Identity 1.21 and Azure.Core 1.60 it asks
     /// for a managed identity first, and on a machine without one it fails there and never gets to the Azure CLI.
     /// </summary>
-    private static ChainedTokenCredential EntraCredential(string? clientId) => new(
-        new EnvironmentCredential(),
-        new WorkloadIdentityCredential(),
-        new AzureCliCredential(),
-        new ManagedIdentityCredential(clientId is null ? ManagedIdentityId.SystemAssigned : ManagedIdentityId.FromUserAssignedClientId(clientId)));
+    private static ChainedTokenCredential EntraCredential(string? clientId)
+    {
+        var managedIdentity = new ManagedIdentityCredential(
+            clientId is null ? ManagedIdentityId.SystemAssigned : ManagedIdentityId.FromUserAssignedClientId(clientId));
+        // Without a shell, as in the Docker image, the credential of the Azure CLI fails in a way that ends the whole chain.
+        return OperatingSystem.IsWindows() || File.Exists("/bin/sh")
+            ? new(new EnvironmentCredential(), new WorkloadIdentityCredential(), new AzureCliCredential(), managedIdentity)
+            : new(new EnvironmentCredential(), new WorkloadIdentityCredential(), managedIdentity);
+    }
 
     [GeneratedRegex("^[a-z0-9]{3,24}$")]
     private static partial Regex AccountName();
