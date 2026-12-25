@@ -101,7 +101,11 @@ repos_with_changes() {
   done
 }
 
-snapshot() { mkdir -p "$1/snapshot/$(dirname "$2")" && cp -p "$2" "$1/snapshot/$2"; }
+snapshot() {
+  # The copy goes to the same path below the pack, so a .. part would lead out of it.
+  case "/$2/" in */../*|*/..\\*|*\\../*|*\\..\\*) die "$2 has a .. part: name a path below this folder" ;; esac
+  mkdir -p "$1/snapshot/$(dirname "$2")" && cp -p "$2" "$1/snapshot/$2"
+}
 
 # emit <out-dir> <mode> <repo> <base-or-range> : appends one repo's part of the scope to files.txt and scope.diff
 emit() {

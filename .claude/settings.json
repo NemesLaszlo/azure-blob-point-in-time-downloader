@@ -63,6 +63,7 @@
       "Read(**/*.pfx)",
       "Read(**/*.secrets)",
       "Read(**/secrets.json)",
+      "Read(**/testsettings.json)",
       "Read(**/.claude/settings.local.json)"
     ]
   }
