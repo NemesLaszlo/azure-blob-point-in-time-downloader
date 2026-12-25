@@ -2,7 +2,7 @@
 name: implement
 description: "Build an approved plan task by task, each task in its builder agent (Clean Code Architect or DevOps Automator), with progress tracking, the owner's go between tasks, and review-code at the end. Use after start-work has an approved plan in _Plans/<folder>/PLAN.md, or when the user says implement, build this, implement the plan, start implementation."
 argument-hint: "[_Plans folder]"
-allowed-tools: Bash(bash .claude/scripts/repos.sh*), Bash(git status*), Bash(git diff*), Bash(git log*)
+allowed-tools: Bash(bash .claude/scripts/repos.sh*)
 ---
 
 ## Repo state

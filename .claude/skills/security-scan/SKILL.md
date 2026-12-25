@@ -5,7 +5,7 @@ argument-hint: "[file, directory, or blank for recent changes]"
 context: fork
 agent: security-vulnerability-scanner
 background: false
-allowed-tools: Bash(bash .claude/scripts/repos.sh*), Bash(git log*), Bash(git status*), Bash(git diff*)
+allowed-tools: Bash(bash .claude/scripts/repos.sh*)
 ---
 
 ## Context

@@ -2,7 +2,7 @@
 name: start-work
 description: Use at the start of any code change, before the first edit ("add X", "fix Y", "let's support page blobs", "pick up the plan in _Plans/..."), and when resuming work from a _Plans folder. Reads the state of every repo in the workspace, checks nothing else is in flight, sizes the change, and for anything non-trivial gets a plan written into _Plans/<topic>-YYYY-MM/, reviewed with review-plan and approved by the owner before code starts.
 argument-hint: "[task, or a _Plans folder to resume]"
-allowed-tools: Bash(bash .claude/scripts/repos.sh*), Bash(git fetch*), Bash(git status*), Bash(git log*), Bash(git branch*)
+allowed-tools: Bash(bash .claude/scripts/repos.sh*), Bash(git fetch)
 ---
 
 # Start a change
@@ -25,7 +25,7 @@ default branch); nothing here creates branches, commits or pushes (`AGENTS.md`, 
 2. **Check the repos** above:
    - a repo the task touches has uncommitted changes that are not this task's: stop and ask. Another session or the
      owner may be mid-task, and the working tree may be the only copy.
-   - a repo is behind its upstream: `git -C <repo> fetch` and say so; pull only when the owner says so.
+   - a repo is behind its upstream: `git fetch` (`git -C <repo> fetch` for another repo) and say so; pull only when the owner says so.
    - a repo is on a branch that is not its default: work there (the owner chose it), and say so once.
    - an open plan under `_Plans/` touches the same files: name it and ask how they relate.
 3. **Read before sizing:** the code the task touches, the tests that cover it, the hard
