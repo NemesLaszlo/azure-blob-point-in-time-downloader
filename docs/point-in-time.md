@@ -34,7 +34,7 @@ A failure means exit code 1 and a line on the error output. `blobdl` does not us
 
 ## What Azure does not tell
 
-Three things cannot be seen in the version list. Know them before you rely on a restore.
+Some things cannot be seen in the version list. Know them before you rely on a restore.
 
 - **When a blob was deleted.** The list shows that a blob is gone today, but not since when. A blob that was deleted
   *before* the time you ask for comes back too. The summary counts these blobs, the report marks them, and

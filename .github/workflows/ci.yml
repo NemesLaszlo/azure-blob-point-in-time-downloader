@@ -73,6 +73,26 @@ jobs:
         run: |
           docker build -t blobdl .
           docker run --rm --read-only --cap-drop ALL blobdl --version
+      # Like on macOS, both spellings of an accented letter are one file in this folder. The image has the Unicode data to know
+      # that. The program without a runtime identifier has not, and has to warn: that proves that the folder does its part.
+      - name: The image can compare accents
+        env:
+          AZURE_STORAGE_CONNECTION_STRING: UseDevelopmentStorage=true
+        run: |
+          truncate -s 64M disk.img
+          mkfs.ext4 -q -O casefold disk.img
+          sudo mkdir /mnt/accents
+          sudo mount -o loop disk.img /mnt/accents
+          sudo mkdir /mnt/accents/data
+          sudo chattr +F /mnt/accents/data
+          sudo chmod 777 /mnt/accents/data
+          # The container does not exist, so both runs end with exit code 3 after they looked at the folder.
+          dotnet Blobdl/bin/Release/net10.0/blobdl.dll -c nothing -d /mnt/accents/data 2> without.txt || test $? = 3
+          docker run --rm --network host -e AZURE_STORAGE_CONNECTION_STRING -v /mnt/accents/data:/data blobdl -c nothing -d /data 2> image.txt || test $? = 3
+          cat without.txt image.txt
+          grep -q "Warning: this folder sees" without.txt
+          grep -q "Error: " image.txt
+          ! grep -q "Warning: this folder sees" image.txt || exit 1
       - name: Emulator log
         if: failure()
         run: docker logs azurite
