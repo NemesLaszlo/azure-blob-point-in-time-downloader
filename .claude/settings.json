@@ -29,6 +29,7 @@
       "Bash(git *.pfx*)",
       "Bash(git *.secrets*)",
       "Bash(git *secrets.json*)",
+      "Bash(git *testsettings.json*)",
       "Bash(git *settings.local.json*)",
       "Bash(git push --force*)",
       "Bash(git push -f*)",

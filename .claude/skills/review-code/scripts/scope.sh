@@ -112,7 +112,7 @@ emit() {
   g -C "$repo" rev-parse --git-dir >/dev/null 2>&1 || die "$repo is not a git repo"
   # A rebase can remove the commit of the first round. Without it, git would show no changes at all.
   case "$mode:$rev" in commits:*|*:HEAD) ;; *)
-    g -C "$repo" rev-parse --verify --quiet "$rev^{commit}" >/dev/null || die "the first round's commit $rev is gone from $repo: start a new pack" ;;
+    g -C "$repo" rev-parse --verify --quiet "$rev^{tree}" >/dev/null || die "the first round's commit $rev is gone from $repo: start a new pack" ;;
   esac
   # tracked changes, with their status
   while IFS=$'\t' read -r st p; do
@@ -169,7 +169,8 @@ base_of() {
   local sha
   sha=$(awk -F'\t' -v r="$2" '$1 == r { print $2; exit }' "$1/heads" 2>/dev/null)
   if [ -z "$sha" ]; then
-    sha=$(g -C "$2" rev-parse --verify --quiet HEAD 2>/dev/null) || sha=HEAD
+    sha=$(g -C "$2" rev-parse --verify --quiet HEAD 2>/dev/null) ||
+      sha=$(g -C "$2" hash-object -t tree --stdin 2>/dev/null < /dev/null) || sha=HEAD   # no commit yet: the empty tree
     printf '%s\t%s\n' "$2" "$sha" >> "$1/heads"
   fi
   echo "$sha"

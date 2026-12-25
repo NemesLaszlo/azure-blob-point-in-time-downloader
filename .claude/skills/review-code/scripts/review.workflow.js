@@ -392,7 +392,7 @@ const notCovered = [
 ]
 const openChecks = [
   ...notCovered,
-  ...confirmed.filter(f => f.sensitive || /\[owner call\]/i.test(`${f.title} ${f.fix}`)).map(f => `needs the owner: ${f.title}`),
+  ...confirmed.filter(f => f.sensitive || /\[owner call\]/i.test([f.title, f.fix, ...(f.mergedTitles || [])].join(' '))).map(f => `needs the owner: ${f.title}`),
 ]
 const verdict = KIND === 'audit' ? null
   : confirmed.some(f => f.severity === 'blocker' || f.severity === 'major') ? 'needs-fixes'

@@ -47,7 +47,7 @@ model that did not find it. It reviews one of two scopes:
      path, the ground-truth list, `lenses.md` and `REVIEW.md`, applying every lens (and every project lens). It reads;
      it never edits, builds or runs tests. It refutes each finding as it goes by quoting the line that proves or kills
      it, marks `needs-run` what only running code could settle, and returns confirmed and refuted findings and a
-     verdict. Each confirmed blocker or major goes to one fresh refuter on **opus**.
+     verdict. Each confirmed blocker, major or sensitive finding goes to one fresh refuter on **opus**.
    - **Standard** (a medium change, or a small one on a sensitive area; about ten minutes): start two fresh agents in parallel, in one message, each with the
      pack path, the ground-truth list, `lenses.md` and `REVIEW.md`. Agent A runs on **fable** with the correctness
      lenses and the correctness project lenses; agent B runs on **opus** with the design lenses and the design
@@ -94,7 +94,7 @@ model that did not find it. It reviews one of two scopes:
      `delta.diff` and the open findings, not the whole scope, look for what the fixes broke, and flip `fixed` to
      `verified` by reading the new code and naming the test that covers it. A re-review round is always one fresh
      agent on **fable**, whatever the first round's tier: the delta is small, and the first round already had its
-     second opinion. Each new blocker or major goes to one fresh refuter on **opus**. A `commits` scope has no next
+     second opinion. Each new blocker, major or sensitive finding goes to one fresh refuter on **opus**. A `commits` scope has no next
      round: start a `since` pack from the commit in its `end` file. Repeat until a round turns up nothing new.
    - **Someone else's code** (a `commits` scope that is not the owner's): review, never fix; the findings go to the
      owner to pass on.

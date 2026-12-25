@@ -26,7 +26,7 @@ plan is approved.
    the code it changes: every file the plan names, and for a contract change every use of it in the tests, the sample and the docs.
 2. **Review at the tier:**
    - **Light** (a short-form plan for a small fix): one fresh agent on **fable** applies every lens; each confirmed
-     blocker or major goes to one refuter on **opus**.
+     blocker, major or sensitive finding goes to one refuter on **opus**.
    - **Standard** (about ten minutes): start two fresh agents in parallel, in one message, each with the plan's
      path, the ground-truth list above, `lenses.md` and `REVIEW.md`. Agent A runs on **fable** and applies the
      correctness lenses (and the correctness project lenses); agent B runs on **opus** and applies the design lenses
@@ -55,8 +55,8 @@ plan is approved.
    - Ask the owner about every edit that changes the design or the scope, needs their intent, or touches a sensitive
      area: as a choice with your proposal first. Record each answer in `DECISIONS.md`.
    - Ask `[owner call]` findings one at a time, with both sides. A no closes the finding as accepted.
-5. **Re-review:** the next round is one fresh agent on **fable**, and each new blocker or major goes to one
-   refuter on **opus**. It reviews only the edited sections and what they touch, with the open findings, and flips `fixed` to `verified`
+5. **Re-review:** the next round is one fresh agent on **fable**, and each new blocker, major or sensitive
+   finding goes to one refuter on **opus**. It reviews only the edited sections and what they touch, with the open findings, and flips `fixed` to `verified`
    after reading the edited text. Number the new round's findings on from the last.
    Repeat 4 and 5 until a pass turns up nothing new; every round gets its agent pass.
 6. **Set the verdict** in `plan-review.md` and the plan:
