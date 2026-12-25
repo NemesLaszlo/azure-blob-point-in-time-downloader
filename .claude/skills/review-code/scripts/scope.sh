@@ -110,6 +110,10 @@ emit() {
   [ $# -eq 0 ] && set -- .
   pre=$(prefix_of "$repo")
   g -C "$repo" rev-parse --git-dir >/dev/null 2>&1 || die "$repo is not a git repo"
+  # A rebase can remove the commit of the first round. Without it, git would show no changes at all.
+  case "$mode:$rev" in commits:*|*:HEAD) ;; *)
+    g -C "$repo" rev-parse --verify --quiet "$rev^{commit}" >/dev/null || die "the first round's commit $rev is gone from $repo: start a new pack" ;;
+  esac
   # tracked changes, with their status
   while IFS=$'\t' read -r st p; do
     [ -z "$p" ] && continue
@@ -165,7 +169,7 @@ base_of() {
   local sha
   sha=$(awk -F'\t' -v r="$2" '$1 == r { print $2; exit }' "$1/heads" 2>/dev/null)
   if [ -z "$sha" ]; then
-    sha=$(g -C "$2" rev-parse --verify --quiet HEAD) || sha=HEAD
+    sha=$(g -C "$2" rev-parse --verify --quiet HEAD 2>/dev/null) || sha=HEAD
     printf '%s\t%s\n' "$2" "$sha" >> "$1/heads"
   fi
   echo "$sha"
@@ -235,13 +239,23 @@ summary() {
   else echo "size: medium: the standard tier"; fi
 }
 
+# The script overwrites and deletes files in the pack, so a pack is never anywhere else than below .local/.
+check_pack() {
+  case "/$1/" in */../*|*/./*|*\\*) die "the pack path $1 has a . or .. part or a backslash" ;; esac
+  case "$1" in .local/?*) ;; *) die "a pack belongs below .local/, not in $1" ;; esac
+}
+
 load_rules
 cmd="${1:-}"; [ $# -gt 0 ] && shift
 case "$cmd" in
   new)
     [ $# -ge 2 ] || die "usage: scope.sh new <pack> <mode> [args...]"
     pack="$1"; shift
+    check_pack "$pack"
     [ -e "$pack/args" ] && die "$pack already holds a scope; use next, or pick another pack name"
+    for f in files.txt scope.diff snapshot heads end; do
+      [ -e "$pack/$f" ] && die "$pack already has a $f that is not from a scope; pick another pack name"
+    done
     mkdir -p "$pack" || die "cannot create $pack"
     # In a subshell, because it exits on an error. The pack then stays free for another try.
     ( resolve "$pack" "$@" ) || { rm -rf "$pack/files.txt" "$pack/scope.diff" "$pack/snapshot" "$pack/heads" "$pack/end"; exit 2; }
@@ -252,6 +266,7 @@ case "$cmd" in
   next)
     [ $# -eq 1 ] || die "usage: scope.sh next <pack>"
     pack="$1"
+    check_pack "$pack"
     [ -f "$pack/args" ] || die "$pack holds no scope"
     set --
     while IFS= read -r a || [ -n "$a" ]; do set -- "$@" "${a%$'\r'}"; done < "$pack/args"

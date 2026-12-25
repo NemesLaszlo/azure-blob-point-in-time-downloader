@@ -385,10 +385,13 @@ const unverified = graded.filter(f => !f.verdict)
 
 phase('Synthesize')
 // The script sets the verdict and the agent only explains it: a check that did not happen is not a passed one.
-const openChecks = [
+const notCovered = [
   ...failedLenses.map(k => `lens ${k} failed`),
   ...unverified.map(f => `not verified: ${f.title}`),
   ...confirmed.filter(f => f.needsRun).map(f => `needs a run: ${f.title}`),
+]
+const openChecks = [
+  ...notCovered,
   ...confirmed.filter(f => f.sensitive || /\[owner call\]/i.test(`${f.title} ${f.fix}`)).map(f => `needs the owner: ${f.title}`),
 ]
 const verdict = KIND === 'audit' ? null
@@ -396,7 +399,7 @@ const verdict = KIND === 'audit' ? null
     : openChecks.length ? 'needs-answers'
       : KIND === 'code' ? 'clean' : 'approved'
 const verdictWords = KIND === 'audit'
-  ? 'the state of the code in a paragraph, and what to fix first' + (openChecks.length ? '; say that the audit is incomplete' : '')
+  ? 'the state of the code in a paragraph, and what to fix first' + (notCovered.length ? '; say that the audit is incomplete' : '')
   : `exactly "${verdict}", with the reason in a sentence`
 const prefix = CODE_LIKE ? 'F' : 'P'
 const report = await agent(
