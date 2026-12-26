@@ -200,5 +200,5 @@ If Clean Code Architect sends you questions or needs more analysis:
   case and accents), and the image, which has no shell and so no Azure CLI.
 - Never print a connection string, a key or a SAS token while you reproduce something, and create nothing in Azure without
   the owner's yes.
-- The handoff goes to the builder that owns the file. Where this file says Clean Code Architect, that is DevOps Automator
-  for workflows and releases.
+- The handoff goes to the builder that owns the file. This file says Clean Code Architect; the table under Agents in
+  `CLAUDE.md` says what belongs to DevOps Automator.

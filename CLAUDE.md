@@ -12,7 +12,8 @@ image on ghcr.io.
 
 ## Where to work
 
-A file without a folder is in the folder of the one before it, a test class in the test project.
+Classes are in `Blobdl/`, tests in `Blobdl.Tests/`. Every path with a folder, `README.md` and the `Dockerfile` start at the
+root of the repository.
 
 | If the task touches... | Work in (`Blobdl/`) | Read first | Proven by (`Blobdl.Tests/`) |
 |---|---|---|---|
