@@ -84,6 +84,30 @@ Azurite has no versions. A change to `VersionPicker`, `BlobLister` or the downlo
 well: `BLOBDL_TEST_AZURE_CONNECTION_STRING`, an account with blob versioning on, and `--filter TestCategory=Azure`. Creating
 anything in Azure needs the owner's yes, and it is deleted afterwards.
 
+### Code
+
+- C# with file-scoped namespaces, primary constructors where they fit, `internal` types in `Blobdl/`, fields without an
+  underscore. Aim for lines up to 140 characters. `dotnet format` checks the namespaces, the usings and the layout; nothing
+  checks the rest.
+- Arguments, environment and output come in as parameters (`Cli.RunAsync`), so the tests call
+  the program inside the test process.
+- An error that ends the run is a `RunException` with a sentence that helps. A wrong option is an `AddError` in `Cli`, and a
+  problem with one file fails that file while the run goes on. `IsExpected` in `DownloadRun` lists what may
+  go wrong outside the program; anything else is a bug and is not dressed up as a message.
+- Names of blobs, and what went wrong with them, pass `Text.Printable` before they are printed.
+- Package versions are in `Directory.Packages.props` only.
+
+### Environment and tests
+
+- Any .NET 10 SDK (`global.json` takes the newest feature band). It signs in with one of
+  `AZURE_STORAGE_CONNECTION_STRING`, `AZURE_STORAGE_KEY` and `AZURE_STORAGE_SAS_TOKEN`, otherwise with Microsoft Entra ID. The
+  account is `-a` or `AZURE_STORAGE_ACCOUNT`; a connection string names it already.
+- A run in Bash against the emulator, once it runs and has a container with blobs:
+  `AZURE_STORAGE_CONNECTION_STRING=UseDevelopmentStorage=true dotnet run --project Blobdl -- -c <container> -d <folder>`.
+- The unit tests and `RecordedAzureTests` need nothing. The live tests need Docker; remove `blobdl-azurite` afterwards.
+- What a developer's machine does not show: a managed identity, the file systems of the other platforms, and versions
+  without an Azure account. `ci.yml` runs the tests on Linux, Windows and macOS, the live tests on Linux only.
+
 ### Hard invariants and one-way doors
 
 - A file under its final name is complete and checked. Unfinished content stays under `.blobdl-partial`.

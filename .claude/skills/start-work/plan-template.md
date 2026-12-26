@@ -44,7 +44,7 @@ today and what they do. Validated against the code, not memory.
 
 ## Design
 
-How it works: what it adds or changes, the public API shape. The alternatives considered and why
+How it works: what it adds or changes, the options and their help text. The alternatives considered and why
 this one.
 
 ## Contracts and compatibility

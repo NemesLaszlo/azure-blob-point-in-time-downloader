@@ -42,8 +42,8 @@ plan is approved.
      under Project lenses in REVIEW.md that apply to plans>] }`, adding `model: "<model>"` only when one was named.
      Every lens runs as its own agent, a reconcile pass merges duplicates, each blocker, major and sensitive finding
      meets a refuter on the other model, and three voters judge the rest. The result carries the `verdict` and the
-     `openChecks` behind it; it is the best the plan can get, and step 6 still decides. Recommend deep for a plan that changes a
-     public API or a sensitive area, or when the standard pass says so; the owner decides.
+     `openChecks` behind it; it is the best the plan can get, and step 6 still decides. Recommend deep for a plan that changes an
+     option, an exit code or a sensitive area, or when the standard pass says so; the owner decides.
 3. **Write the findings** to `<folder>/review/plan-review.md`, a round at a time: the tier, the models, the date,
    then a table of `P1`, `P2`, ... with severity, plan section, what it is judged against, the problem, the proposed
    plan edit, status (`open`, `question`, `fixed`, `verified`, `wontfix`) and how it was verified. Refuted findings
