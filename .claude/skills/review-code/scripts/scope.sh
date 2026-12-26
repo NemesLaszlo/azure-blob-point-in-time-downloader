@@ -92,7 +92,7 @@ is_root_repo() {
 
 repos_with_changes() {
   local d
-  if is_root_repo && [ -n "$(g status --porcelain 2>/dev/null | grep -v ' \.local/')" ]; then echo "."; fi
+  if is_root_repo && g status --porcelain 2>/dev/null | grep -qv ' \.local/'; then echo "."; fi
   for d in */; do
     d=${d%/}
     case "$d" in _*|.*|node_modules) continue ;; esac

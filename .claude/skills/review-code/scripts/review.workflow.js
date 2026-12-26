@@ -9,7 +9,7 @@
 //   plan:  { kind: "plan",  label, plan, projectLenses?, model? }
 // pack: the folder scope.sh wrote (files.txt is the closed file list, scope.diff the diff, delta.diff the change since
 // the last round). projectLenses: the "### <name> (<group>)" headings under "Project lenses" in REVIEW.md, as
-// strings, e.g. "value-fidelity (correctness)". model: one model for every agent (when fable's quota is
+// strings, e.g. "right-content (correctness)". model: one model for every agent (when fable's quota is
 // out); without it the correctness group runs on fable and the design group on opus. readOnly: for code by someone
 // else, which is read and never run.
 export const meta = {

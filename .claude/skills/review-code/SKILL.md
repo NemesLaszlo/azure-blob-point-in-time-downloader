@@ -2,7 +2,7 @@
 name: review-code
 description: Use whenever code was changed and before calling it done: after building a task or a small fix, at the end of implement, in finish-work, and when asked ("review this", "is this ready", "check my changes", "audit the credential handling"). Resolves the scope with git (uncommitted work in the repo, a commit range, or a folder), reviews it on fable (correctness) and opus (design) against REVIEW.md, AGENTS.md, the plan and the lenses in lenses.md, hunting gaps as much as bugs; refutes every finding with quoted evidence; fixes through the builder agents and re-reviews the delta until clean. Say "deep" for one agent per lens, or name a model to run everything on it.
 argument-hint: "[scope: blank for this task's changes | files <paths> | since <repo> <base> | commits <repo> <A..B> | paths <paths>] [deep] [model]"
-allowed-tools: Bash(bash .claude/scripts/repos.sh*), Bash(bash .claude/skills/review-code/scripts/scope.sh*)
+allowed-tools: Bash(bash .claude/scripts/repos.sh*), Bash(bash .claude/skills/review-code/scripts/scope.sh*), Bash(git status*), Bash(git diff*), Bash(git log*), Bash(git show*)
 ---
 
 # Review code
@@ -64,11 +64,13 @@ model that did not find it. It reviews one of two scopes:
      `args: { kind: "code", label: "<slug>", pack: ".local/review/<slug>", plan: "<PLAN.md path, if any>",
      projectLenses: [<the "### name (group)" headings under Project lenses in REVIEW.md>] }`, or for a path scope
      `kind: "audit"`. Add `model: "<model>"` only when one was named, and `readOnly: true` for someone else's code.
-     The result carries the `verdict` and the `openChecks` behind it: `needs-answers` while a lens has failed, a
-     finding waits for a run or a refuter, or a sensitive finding or owner call is open. It is the best the change
-     can get: step 7 still decides. Every lens runs as its own agent on its group's model, a reconcile pass merges duplicates, each blocker, major
+     The result carries the `verdict` and the `openChecks` behind it: `needs-fixes` with a confirmed blocker or major,
+     otherwise `needs-answers` while a lens has failed, a finding waits for a run or a refuter, or a sensitive finding
+     or owner call is open. It is the best the change can get: step 7 still decides. An audit has no verdict, only the
+     `openChecks`.
+     Every lens runs as its own agent on its group's model, a reconcile pass merges duplicates, each blocker, major
      and sensitive finding meets a refuter on the other model, and three voters judge the rest. It costs roughly 15
-     to 30 agents: recommend it for a large scope, a public API change, a sensitive area, every audit, or
+     to 30 agents: recommend it for a large scope, a changed option or exit code, a sensitive area, every audit, or
      when the standard pass says so; the owner decides.
    - **One model only** (a model named, or one model's quota out): every agent runs on it, and the record says the
      second opinion was lost.
