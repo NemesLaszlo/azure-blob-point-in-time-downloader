@@ -89,7 +89,8 @@ anything in Azure needs the owner's yes, and it is deleted afterwards.
 - C# with file-scoped namespaces, primary constructors where they fit, `internal` types in `Blobdl/`, fields without an
   underscore. Aim for lines up to 140 characters. `dotnet format` checks the namespaces, the usings and the layout; nothing
   checks the rest.
-- Arguments, environment and output come in as parameters (`Cli.RunAsync`), so the tests run the program in their own process.
+- Arguments, environment and output come in as parameters (`Cli.RunAsync`), so the tests call
+  the program inside the test process.
 - An error that ends the run is a `RunException` with a sentence that helps. A wrong option is an `AddError` in `Cli`, and a
   problem with one file fails that file while the run goes on. `IsExpected` in `DownloadRun` lists what may
   go wrong outside the program; anything else is a bug and is not dressed up as a message.

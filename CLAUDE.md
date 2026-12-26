@@ -12,14 +12,16 @@ image on ghcr.io.
 
 ## Where to work
 
+A file without a folder is in the folder of the one before it, a test class in the test project.
+
 | If the task touches... | Work in (`Blobdl/`) | Read first | Proven by (`Blobdl.Tests/`) |
 |---|---|---|---|
 | Options and the help text | `Cli.cs`, `Settings.cs` | `README.md` | `CliTests` |
 | Signing in | `StorageAccess.cs` | `docs/signing-in.md` | `CliTests`, `LiveTests`; no test signs in with Entra ID |
 | Which version was current at a time | `VersionPicker.cs`, `BlobLister.cs` | `docs/point-in-time.md` | `VersionPickerTests`, `RecordedAzureTests`, then `AzureTests` |
 | Blob names as local paths, patterns, conflicts | `LocalPaths.cs`, `PathComparer.cs`, `DownloadPlan.cs`, `Text.cs` (`Glob`) | `docs/files-and-report.md` | `LocalPathsTests`, `DownloadPlanTests`, `TextTests`, `RecordedAzureTests` |
-| Comparing, downloading, checking a file | `FileDownloader.cs` | `docs/architecture.md`, Decisions | `LiveTests`, `RecordedAzureTests` |
-| Output, exit codes, the report | `DownloadRun.cs`, `RunReport.cs`, `Text.cs` | `docs/files-and-report.md`, `docs/scheduled-runs.md` | `LiveTests`, `TextTests` |
+| Comparing, downloading, checking a file | `FileDownloader.cs` | `docs/architecture.md`, Decisions | `LiveTests`, `RecordedAzureTests`, `AzureTests` for versions |
+| Output, exit codes, the report | `DownloadRun.cs`, `RunReport.cs`, `Text.cs` | `docs/files-and-report.md`, `docs/scheduled-runs.md` | `CliTests`, `LiveTests`, `TextTests` |
 | Checks, releases, the image, the Kubernetes sample | `.github/workflows/`, `Dockerfile`, `samples/kubernetes/` | `AGENTS.md`, Releasing | the checks of the pull request; `release.yml` runs only on a tag, and nothing checks the sample |
 
 ## Rules

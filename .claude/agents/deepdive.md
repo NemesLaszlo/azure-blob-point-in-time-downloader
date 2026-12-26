@@ -191,7 +191,8 @@ If Clean Code Architect sends you questions or needs more analysis:
 - The way of a run: `Cli` → `DownloadRun`, which calls `StorageAccess` → `BlobLister` (with `--as-of` also `VersionPicker`) →
   `DownloadPlan` → `FileDownloader` → `RunReport`. `docs/architecture.md` says what each class does.
 - Start from the exit code (`ExitCode` in `Settings.cs`) and the report of `--report`: every planned file with
-  `status`, `check` and `error`. A run that ends with 2 or 3 leaves no report. `--dry-run` shows the plan and downloads
+  its `status`, a `check` when it was downloaded or unchanged, and an `error` when it failed. A run that ends with 2 or 3
+  writes no report, and one that is there can be from an earlier run. `--dry-run` shows the plan and downloads
   nothing, but it guesses how the folder compares names.
 - A wrong or missing version: get the list as Azure sends it, and compare it with `Blobdl.Tests/Fixtures/azure-versions.xml`.
   Reproduce it as a case in `VersionPickerTests` or `RecordedAzureTests`. Azurite has no versions and cannot show it.
@@ -199,3 +200,5 @@ If Clean Code Architect sends you questions or needs more analysis:
   case and accents), and the image, which has no shell and so no Azure CLI.
 - Never print a connection string, a key or a SAS token while you reproduce something, and create nothing in Azure without
   the owner's yes.
+- The handoff goes to the builder that owns the file. Where this file says Clean Code Architect, that is DevOps Automator
+  for workflows and releases.
