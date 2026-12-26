@@ -2,7 +2,7 @@
 name: implement
 description: "Build an approved plan task by task, each task in its builder agent (Clean Code Architect or DevOps Automator), with progress tracking, the owner's go between tasks, and review-code at the end. Use after start-work has an approved plan in _Plans/<folder>/PLAN.md, or when the user says implement, build this, implement the plan, start implementation."
 argument-hint: "[_Plans folder]"
-allowed-tools: Bash(bash .claude/scripts/repos.sh*)
+allowed-tools: Bash(bash .claude/scripts/repos.sh*), Bash(git status*), Bash(git diff*), Bash(git log*)
 ---
 
 ## Repo state
@@ -36,7 +36,7 @@ For each task, in order:
 
 1. **Announce** the task and its agent.
 2. **Capture the before state** when the task fixes a bug or changes visible behaviour: reproduce it and save the
-   capture under `<plan folder>/evidence/` before touching code (`AGENTS.md`, Evidence).
+   capture under `<plan folder>/evidence/` before touching code (`AGENTS.md`, Plans and evidence).
 3. **Run the task in its agent** through the Agent tool with its `subagent_type`. Never build it in the main context:
    the agent carries the model, tool limits and preloaded skills. The brief names the plan path, the task, its files,
    its acceptance check, the relevant decisions and the hard invariants it touches, and tells the agent to:

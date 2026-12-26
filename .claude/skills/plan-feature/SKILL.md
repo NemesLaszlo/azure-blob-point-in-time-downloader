@@ -5,7 +5,7 @@ argument-hint: "[feature description and the _Plans folder]"
 context: fork
 agent: feature-planner
 background: false
-allowed-tools: Bash(bash .claude/scripts/repos.sh*)
+allowed-tools: Bash(bash .claude/scripts/repos.sh*), Bash(git log*), Bash(git ls-files*), Bash(git show*)
 ---
 
 ## Context

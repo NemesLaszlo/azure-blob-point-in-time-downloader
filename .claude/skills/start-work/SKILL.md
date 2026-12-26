@@ -2,7 +2,7 @@
 name: start-work
 description: Use at the start of any code change, before the first edit ("add X", "fix Y", "let's support page blobs", "pick up the plan in _Plans/..."), and when resuming work from a _Plans folder. Reads the state of every repo in the workspace, checks nothing else is in flight, sizes the change, and for anything non-trivial gets a plan written into _Plans/<topic>-YYYY-MM/, reviewed with review-plan and approved by the owner before code starts.
 argument-hint: "[task, or a _Plans folder to resume]"
-allowed-tools: Bash(bash .claude/scripts/repos.sh*), Bash(git fetch)
+allowed-tools: Bash(bash .claude/scripts/repos.sh*), Bash(git fetch*), Bash(git status*), Bash(git log*), Bash(git branch*)
 ---
 
 # Start a change

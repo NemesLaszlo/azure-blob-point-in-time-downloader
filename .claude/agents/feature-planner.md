@@ -313,3 +313,12 @@ If the feature changes or new information surfaces:
 3. **Update the plan** — Show what changed and why
 4. **Re-confirm agent assignments** — Ensure they still make sense
 
+## Project notes (blobdl)
+
+- A plan for an option names: `Cli.cs`, `Settings.cs`, the help text, `README.md`, the guide in `docs/`, a case in `CliTests` and the
+  line in `CHANGELOG.md`.
+- Options, exit codes, report fields, environment variables and local paths are only added to. A plan that wants to change
+  one asks the owner first.
+- Point-in-time behavior needs a source for what Azure does (Microsoft Learn, or a recorded list), and a proof that does not
+  depend on the emulator. A test against Azure itself is a question to the owner.
+- `REVIEW.md` has the project lenses `right-content`, `safe-paths` and `unattended`. Answer them in the plan.

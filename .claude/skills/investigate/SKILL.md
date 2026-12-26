@@ -5,7 +5,7 @@ argument-hint: "[problem description]"
 context: fork
 agent: deepdive
 background: false
-allowed-tools: Bash(bash .claude/scripts/repos.sh*)
+allowed-tools: Bash(bash .claude/scripts/repos.sh*), Bash(git log*), Bash(git status*), Bash(git diff*)
 ---
 
 ## Context
